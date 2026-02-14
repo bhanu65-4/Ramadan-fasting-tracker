@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ramadan Fasting Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 40px;
+            margin-bottom: 5px;
+        }
+
+        h3 {
+            margin-top: 0;
+            font-weight: normal;
+            color: #f8d210;
+        }
+
+        .tracker {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 15px;
+            max-width: 800px;
+            margin: 30px auto;
+        }
+
+        .day {
+            background: white;
+            color: black;
+            padding: 30px 10px;
+            border-radius: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .day:hover {
+            transform: scale(1.05);
+        }
+
+        .completed {
+            background: #2ecc71;
+            color: white;
+            text-decoration: line-through;
+        }
+
+        footer {
+            margin-top: 30px;
+            font-style: italic;
+            color: #f8d210;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🌙 Ramadan Fasting Tracker 🌙</h1>
+    <h3>30 Days Journey of Blessings</h3>
+
+    <div class="tracker">
+        <!-- 30 Days -->
+        <div class="day">Day 1</div>
+        <div class="day">Day 2</div>
+        <div class="day">Day 3</div>
+        <div class="day">Day 4</div>
+        <div class="day">Day 5</div>
+        <div class="day">Day 6</div>
+        <div class="day">Day 7</div>
+        <div class="day">Day 8</div>
+        <div class="day">Day 9</div>
+        <div class="day">Day 10</div>
+        <div class="day">Day 11</div>
+        <div class="day">Day 12</div>
+        <div class="day">Day 13</div>
+        <div class="day">Day 14</div>
+        <div class="day">Day 15</div>
+        <div class="day">Day 16</div>
+        <div class="day">Day 17</div>
+        <div class="day">Day 18</div>
+        <div class="day">Day 19</div>
+        <div class="day">Day 20</div>
+        <div class="day">Day 21</div>
+        <div class="day">Day 22</div>
+        <div class="day">Day 23</div>
+        <div class="day">Day 24</div>
+        <div class="day">Day 25</div>
+        <div class="day">Day 26</div>
+        <div class="day">Day 27</div>
+        <div class="day">Day 28</div>
+        <div class="day">Day 29</div>
+        <div class="day">Day 30</div>
+    </div>
+
+    <footer>
+        🤲 May Allah accept our fasting and duas 🤲
+    </footer>
+
+    <script>
+    const days = document.querySelectorAll('.day');
+s
+    days.forEach((day, index) => {
+        if (localStorage.getItem("day" + index) === "done") {
+            day.classList.add("completed");
+        }
+
+        day.addEventListener('click', () => {
+            day.classList.toggle('completed');
+
+            if (day.classList.contains("completed")) {
+                localStorage.setItem("day" + index, "done");
+            } else {
+                localStorage.removeItem("day" + index);
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
